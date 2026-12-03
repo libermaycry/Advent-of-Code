@@ -13,6 +13,7 @@ public class FoggyForest1 extends AbstractRunnable {
     protected String source() { return "input.txt"; }
 
     Matrix matrix;
+    private static final char TREE = '#';
 
     @Override
     protected void init() {
@@ -25,12 +26,12 @@ public class FoggyForest1 extends AbstractRunnable {
         for (int rowIdx = 0; rowIdx < matrix.length() - 1; rowIdx++) {
             char[] row = matrix.get(rowIdx);
             for (int i = 0; i < row.length - 1; i++) {
-                if (matrix.check(rowIdx, i, '.')) continue;
+                if (!matrix.check(rowIdx, i, TREE)) continue;
                 for (int j = i + 1; j < row.length; j++) {
-                    if (matrix.check(rowIdx, j, '#')) {
+                    if (matrix.check(rowIdx, j, TREE)) {
                         int side = j - i;
-                        if (matrix.check(rowIdx + side, i, '#')
-                                && matrix.check(rowIdx + side, j, '#')) {
+                        if (matrix.check(rowIdx + side, i, TREE)
+                                && matrix.check(rowIdx + side, j, TREE)) {
                             total ++;
                         }
                     }
